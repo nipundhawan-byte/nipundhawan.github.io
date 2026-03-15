@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nipun Dhawan | Capital Projects & Infrastructure Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --blue-accent: #1d6fa4;
+    --blue-light: #2e90d1;
+    --gold: #c9a84c;
+    --off-white: #f4f6f9;
+    --white: #ffffff;
+    --text-dark: #1a2332;
+    --text-mid: #3d5166;
+    --text-light: #7a90a8;
+    --border: #dce4ef;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(29,111,164,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29,111,164,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,111,164,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    padding: 6px 14px;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .hero-name em { color: var(--gold); font-style: normal; }
+  .hero-title {
+    font-size: 1.1rem; font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 28px; line-height: 1.6;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-bottom: 40px;
+  }
+  .stat { border-left: 2px solid var(--gold); padding-left: 16px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--white);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue-accent);
+    color: white; padding: 14px 28px; border-radius: 2px;
+    text-decoration: none; font-size: 0.875rem; font-weight: 600;
+    letter-spacing: 0.04em; transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8); padding: 14px 28px; border-radius: 2px;
+    text-decoration: none; font-size: 0.875rem; font-weight: 500;
+    letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero card */
+  .hero-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 36px 32px;
+    position: relative;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--gold), var(--blue-accent));
+  }
+  .hero-card-title {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--gold); font-weight: 600; margin-bottom: 20px;
+  }
+  .sector-list { display: flex; flex-direction: column; gap: 12px; }
+  .sector-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.875rem; color: rgba(255,255,255,0.75);
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 2px; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .sector-icon {
+    width: 32px; height: 32px; border-radius: 2px;
+    background: rgba(29,111,164,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--blue-accent); font-weight: 600; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+    color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-lead {
+    font-size: 1rem; color: var(--text-mid); line-height: 1.75;
+    max-width: 620px;
+  }
+  .divider {
+    width: 40px; height: 3px;
+    background: var(--gold);
+    margin: 18px 0 44px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .about-text p {
+    font-size: 0.95rem; color: var(--text-mid); line-height: 1.85;
+    margin-bottom: 16px;
+  }
+  .about-highlight {
+    background: var(--off-white);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px; border-radius: 0 2px 2px 0;
+    font-size: 0.9rem; color: var(--text-dark); font-style: italic;
+    margin-top: 24px; line-height: 1.7;
+  }
+  .competencies-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .comp-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.82rem; font-weight: 500; color: var(--text-dark);
+  }
+  .comp-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-accent); flex-shrink: 0;
+  }
+
+  /* ── CONSULTING ── */
+  #consulting { background: var(--off-white); }
+  .consulting-intro {
+    background: var(--navy);
+    border-radius: 4px; padding: 36px 40px;
+    margin-bottom: 48px; position: relative; overflow: hidden;
+  }
+  .consulting-intro::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--gold), var(--blue-accent));
+  }
+  .consulting-intro p {
+    color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.8;
+  }
+  .consulting-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-bottom: 48px;
+  }
+  .consulting-card {
+    background: var(--white);
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 28px 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .consulting-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .c-card-icon {
+    width: 44px; height: 44px; border-radius: 4px;
+    background: rgba(29,111,164,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 18px;
+  }
+  .c-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .c-card-text {
+    font-size: 0.84rem; color: var(--text-mid); line-height: 1.7;
+  }
+
+  /* Work types section */
+  .work-types-title {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-light); font-weight: 600; margin-bottom: 20px;
+    margin-top: 48px;
+  }
+  .work-types-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .work-type-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 20px 22px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .wt-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--border); line-height: 1; flex-shrink: 0;
+  }
+  .wt-content h4 {
+    font-size: 0.9rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .wt-content p {
+    font-size: 0.82rem; color: var(--text-mid); line-height: 1.6;
+  }
+
+  /* Impact bar */
+  .impact-bar {
+    background: var(--navy-mid);
+    border-radius: 4px; padding: 32px 40px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; margin-top: 48px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .impact-item { text-align: center; }
+  .impact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .impact-label {
+    font-size: 0.78rem; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.4;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;
+  }
+  .project-card {
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); transform: translateY(-3px); }
+  .project-img {
+    width: 100%; height: 220px; object-fit: cover; display: block;
+    background: var(--border);
+  }
+  .project-img-placeholder {
+    width: 100%; height: 220px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .project-body { padding: 24px; background: var(--white); }
+  .project-org {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blue-accent); font-weight: 600; margin-bottom: 8px;
+  }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.84rem; color: var(--text-mid); line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.72rem; padding: 4px 10px; border-radius: 2px;
+    background: var(--off-white); border: 1px solid var(--border);
+    color: var(--text-mid); font-weight: 500;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-lead { color: rgba(255,255,255,0.55); }
+  #skills .section-eyebrow { color: var(--gold); }
+  .skills-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    align-items: start;
+  }
+  .skills-group { margin-bottom: 36px; }
+  .skills-group-label {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 14px;
+  }
+  .skill-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 12px;
+  }
+  .skill-name {
+    font-size: 0.85rem; color: rgba(255,255,255,0.8);
+    width: 200px; flex-shrink: 0;
+  }
+  .skill-bar-bg {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue-accent), var(--gold));
+  }
+
+  /* Certs */
+  .certs-grid {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .cert-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px; padding: 16px 18px;
+  }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: 2px;
+    background: rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .cert-name {
+    font-size: 0.875rem; font-weight: 600; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .cert-issuer {
+    font-size: 0.78rem; color: rgba(255,255,255,0.45);
+  }
+
+  /* Education */
+  .edu-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .edu-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px; padding: 18px 20px;
+  }
+  .edu-degree {
+    font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 4px;
+  }
+  .edu-school {
+    font-size: 0.8rem; color: rgba(255,255,255,0.45);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--off-white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 18px 22px;
+  }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 4px;
+    background: rgba(29,111,164,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-light); font-weight: 600; margin-bottom: 3px;
+  }
+  .contact-value {
+    font-size: 0.9rem; color: var(--navy); font-weight: 500;
+  }
+  .contact-value a {
+    color: var(--blue-accent); text-decoration: none;
+  }
+  .contact-value a:hover { text-decoration: underline; }
+
+  /* Contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-size: 0.78rem; font-weight: 600; color: var(--text-dark);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .form-input, .form-textarea {
+    padding: 12px 16px; border: 1.5px solid var(--border);
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; color: var(--text-dark);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--blue-accent); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--navy);
+    color: white; padding: 14px 28px; border-radius: 2px;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.04em; transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--blue-accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--white);
+  }
+  .footer-name span { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-text > *:nth-child(5) { animation-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner, .about-grid, .skills-layout,
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .consulting-grid { grid-template-columns: 1fr 1fr; }
+    .work-types-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .impact-bar { grid-template-columns: repeat(2, 1fr); }
+    .hero-card { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nipun <span>Dhawan</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#consulting">Consulting</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Capital Projects &amp; Infrastructure Advisory</div>
+      <h1 class="hero-name">Nipun<br/><em>Dhawan</em></h1>
+      <p class="hero-title">Global Infrastructure Advisory Manager · PMP Certified<br/>12+ Years · Canada &amp; India · USD 40B+ in Capital Programs</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">$40B+</div>
+          <div class="stat-label">Programs Delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Industry Sectors</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#consulting" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Sectors of Expertise</div>
+      <div class="sector-list">
+        <div class="sector-item"><div class="sector-icon">🏗️</div>Infrastructure &amp; Transit</div>
+        <div class="sector-item"><div class="sector-icon">🏢</div>Real Estate &amp; Mixed-Use</div>
+        <div class="sector-item"><div class="sector-icon">🌿</div>Renewable Energy (Wind &amp; Solar)</div>
+        <div class="sector-item"><div class="sector-icon">🏭</div>Industrial &amp; Manufacturing</div>
+        <div class="sector-item"><div class="sector-icon">📦</div>Warehousing &amp; Logistics</div>
+        <div class="sector-item"><div class="sector-icon">⚡</div>Power &amp; Utilities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title">Capital Projects Leader with a Global Perspective</h2>
+        <div class="divider"></div>
+        <p>Nipun is a results-driven capital projects professional with over 12 years of experience spanning consulting and owner-side roles across Canada and India. He specializes in project governance, risk management, PMO design, and independent assurance for large-scale infrastructure and industrial programs.</p>
+        <p>Currently serving as Global Infrastructure Advisory Manager at KPMG, Nipun has contributed to the oversight and delivery of capital programs collectively exceeding USD 40 billion across transit, renewable energy, municipal, real estate, and industrial sectors.</p>
+        <p>He is passionate about sustainable infrastructure, low-carbon development, and the application of digital tools to improve project delivery outcomes.</p>
+        <div class="about-highlight">
+          "Co-author of KPMG's Thought Leadership on Embodied Carbon Management for Global Infrastructure (March 2023) — trained 150+ professionals on decarbonization strategies across the built environment."
+        </div>
+      </div>
+      <div>
+        <div class="section-eyebrow">Core Competencies</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy);margin-bottom:24px;">What I Bring to Every Engagement</h3>
+        <div class="competencies-grid">
+          <div class="comp-item"><div class="comp-dot"></div>Program &amp; Portfolio Management</div>
+          <div class="comp-item"><div class="comp-dot"></div>Project Governance &amp; Controls</div>
+          <div class="comp-item"><div class="comp-dot"></div>PMO Design &amp; Maturity</div>
+          <div class="comp-item"><div class="comp-dot"></div>Risk Management</div>
+          <div class="comp-item"><div class="comp-dot"></div>Project Scheduling (Primavera)</div>
+          <div class="comp-item"><div class="comp-dot"></div>Budget Oversight &amp; Forecasting</div>
+          <div class="comp-item"><div class="comp-dot"></div>Construction &amp; Change Management</div>
+          <div class="comp-item"><div class="comp-dot"></div>Independent Assurance &amp; Audit</div>
+          <div class="comp-item"><div class="comp-dot"></div>Stakeholder &amp; Interface Management</div>
+          <div class="comp-item"><div class="comp-dot"></div>Contractor Cost Review</div>
+          <div class="comp-item"><div class="comp-dot"></div>Operational Readiness</div>
+          <div class="comp-item"><div class="comp-dot"></div>Low-Carbon Infrastructure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTING -->
+<section id="consulting">
+  <div class="section-inner">
+    <div class="section-eyebrow">Consulting Experience</div>
+    <h2 class="section-title">Advisory Services &amp; Consulting Expertise</h2>
+    <div class="divider"></div>
+
+    <div class="consulting-intro">
+      <p>With over a decade in consulting across KPMG's Major Projects Advisory and Global Infrastructure Advisory practices, Nipun has served municipalities, crown corporations, public-sector owners, and private-sector organizations across Canada and India. Due to client confidentiality obligations, engagements are described by service type and sector rather than by client name.</p>
+    </div>
+
+    <!-- Service Cards -->
+    <div class="consulting-grid">
+      <div class="consulting-card">
+        <div class="c-card-icon">🏛️</div>
+        <div class="c-card-title">Governance &amp; PMO Advisory</div>
+        <p class="c-card-text">Design and assessment of Project Management Offices for municipalities, transit authorities, and capital program owners. Includes policy development, procedure frameworks, stage-gate processes, and maturity roadmaps aligned to organizational objectives.</p>
+      </div>
+      <div class="consulting-card">
+        <div class="c-card-icon">🔍</div>
+        <div class="c-card-title">Independent Assurance &amp; Audit</div>
+        <p class="c-card-text">Concurrent audits of procurement-to-payment cycles on major capital programs. Review of contractor invoices, cost submissions, and change requests for alignment with contractual terms. Identification of control gaps and financial risk mitigation.</p>
+      </div>
+      <div class="consulting-card">
+        <div class="c-card-icon">📊</div>
+        <div class="c-card-title">Program &amp; Project Management Consulting</div>
+        <p class="c-card-text">Owner's Management Consultant (OMC) services including master schedule development, budget monitoring, procurement support, risk management, and executive reporting for large-scale capital programs across infrastructure, industrial, and energy sectors.</p>
+      </div>
+      <div class="consulting-card">
+        <div class="c-card-icon">⚠️</div>
+        <div class="c-card-title">Risk Assessment &amp; Controls Review</div>
+        <p class="c-card-text">Assessment of project controls frameworks covering cost estimates, scheduling, risk registers, and governance structures. Identification of gaps and development of improvement recommendations for complex, multi-stakeholder programs.</p>
+      </div>
+      <div class="consulting-card">
+        <div class="c-card-icon">🔄</div>
+        <div class="c-card-title">Operational Readiness Reviews</div>
+        <p class="c-card-text">Assessment of readiness for operational handover on transit and infrastructure programs. Stakeholder interviews, schedule reviews, risk identification, and mitigation planning to ensure smooth transition from construction to operations.</p>
+      </div>
+      <div class="consulting-card">
+        <div class="c-card-icon">🌱</div>
+        <div class="c-card-title">Decarbonization &amp; Low-Carbon Advisory</div>
+        <p class="c-card-text">Development of embodied and operational carbon strategies for infrastructure projects. Analysis of GHG emissions across the project lifecycle and development of carbon reduction roadmaps. Co-author of KPMG thought leadership on embodied carbon management.</p>
+      </div>
+    </div>
+
+    <!-- Types of Work -->
+    <div class="work-types-title">Types of Engagements Delivered</div>
+    <div class="work-types-grid">
+      <div class="work-type-item">
+        <div class="wt-num">01</div>
+        <div class="wt-content">
+          <h4>Municipal Infrastructure Programs</h4>
+          <p>PMO reviews, capital project management plan development, and governance framework assessments for Canadian municipalities managing large capital portfolios.</p>
+        </div>
+      </div>
+      <div class="work-type-item">
+        <div class="wt-num">02</div>
+        <div class="wt-content">
+          <h4>Transit &amp; Mobility Programs</h4>
+          <p>Operational readiness reviews, schedule assessments, and stakeholder engagement for large transit programs including fleet planning and contractor performance oversight.</p>
+        </div>
+      </div>
+      <div class="work-type-item">
+        <div class="wt-num">03</div>
+        <div class="wt-content">
+          <h4>Renewable Energy Projects</h4>
+          <p>Program management consulting and concurrent audits for wind and solar energy capital programs, covering procurement, cost controls, scheduling, and risk management.</p>
+        </div>
+      </div>
+      <div class="work-type-item">
+        <div class="wt-num">04</div>
+        <div class="wt-content">
+          <h4>Industrial &amp; Mining Capital Programs</h4>
+          <p>Management process reviews, asset integrity assessments, and governance evaluations for mining, refinery, and steel manufacturing capital expansion projects.</p>
+        </div>
+      </div>
+      <div class="work-type-item">
+        <div class="wt-num">05</div>
+        <div class="wt-content">
+          <h4>University &amp; Institutional Projects</h4>
+          <p>Gap analysis and maturity planning for project management processes of leading post-secondary institutions, aligned to organizational objectives and compliance requirements.</p>
+        </div>
+      </div>
+      <div class="work-type-item">
+        <div class="wt-num">06</div>
+        <div class="wt-content">
+          <h4>Overhead &amp; Cost Profit Reviews</h4>
+          <p>Comprehensive review of construction contracts and contractor invoices for renewable and infrastructure programs, including independent calculation of invoiced amounts.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact Bar -->
+    <div class="impact-bar">
+      <div class="impact-item">
+        <div class="impact-num">USD 40B+</div>
+        <div class="impact-label">Capital Programs Supported</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-num">550+</div>
+        <div class="impact-label">Audit Observations Identified</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-num">USD 3.6M+</div>
+        <div class="impact-label">Financial Impact Averted</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-num">6+</div>
+        <div class="impact-label">Industry Sectors Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow">Project Portfolio</div>
+    <h2 class="section-title">Delivered Projects &amp; Programs</h2>
+    <p class="section-lead">A selection of capital projects delivered in owner-side and contractor roles across India, spanning real estate, manufacturing, logistics, and power infrastructure.</p>
+    <div class="divider"></div>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: Mixed Use -->
+      <div class="project-card">
+        <img class="project-img"
+          src="https://images.squarespace-cdn.com/content/v1/5cedd878ebfc7f00017e8b5d/1610451297000-8VZLWUHY9HPDGXB9ZNXV/ITC+Mixed+Use+Development+1.jpg"
+          alt="ITC Mixed-Use Development"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">🏢</div>
+        <div class="project-body">
+          <div class="project-org">ITC Limited · India</div>
+          <div class="project-name">Mixed-Use Development — Commercial &amp; Residential</div>
+          <p class="project-desc">Led a 7-member team managing construction from execution to commissioning for a 1.4 million sq. ft. development. Implemented BIM 360, achieved LEED Gold certification, and reduced the carbon footprint by 20%. Delivered 3.5 months ahead of schedule through integrated master scheduling and proactive delay analysis.</p>
+          <div class="project-tags">
+            <span class="tag">Real Estate</span>
+            <span class="tag">LEED Gold</span>
+            <span class="tag">BIM 360</span>
+            <span class="tag">1.4M Sq.Ft</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Perfume Plant -->
+      <div class="project-card">
+        <img class="project-img"
+          src="https://www.itcportal.com/businesses/fmcg/personal-care/images/perfume-manufacturing.jpg"
+          alt="ITC Perfume Manufacturing Plant"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">🏭</div>
+        <div class="project-body">
+          <div class="project-org">ITC Limited · India</div>
+          <div class="project-name">Perfume Manufacturing Plant</div>
+          <p class="project-desc">Managed construction of a 200,000 sq. ft. state-of-the-art perfume manufacturing facility. Led vendor selection and negotiation achieving USD 0.3M in cost savings. Reduced project timeline from 12 to 8 months — one of the fastest project deliveries in the organization's history.</p>
+          <div class="project-tags">
+            <span class="tag">Manufacturing</span>
+            <span class="tag">FMCG</span>
+            <span class="tag">0.2M Sq.Ft</span>
+            <span class="tag">Time Optimization</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Food Manufacturing -->
+      <div class="project-card">
+        <img class="project-img"
+          src="https://www.itcportal.com/media-centre/press-releases-content/2022/itc-integrated-food-manufacturing/images/itc-integrated-food-manufacturing-kapurthala.jpg"
+          alt="ITC Integrated Food Manufacturing Facility"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">🏭</div>
+        <div class="project-body">
+          <div class="project-org">ITC Limited · India</div>
+          <div class="project-name">Integrated Food Manufacturing &amp; Logistics Facility</div>
+          <p class="project-desc">Served as planning lead on ITC's largest manufacturing plant — a 1.2 million sq. ft. integrated facility comprising Flour, Beverage, Snacks, and Biscuit plants. Evaluated techno-commercial proposals for a USD 3.5B design-build project and reduced the timeline from 30 to 26 months.</p>
+          <div class="project-tags">
+            <span class="tag">Food Manufacturing</span>
+            <span class="tag">USD 3.5B Program</span>
+            <span class="tag">1.2M Sq.Ft</span>
+            <span class="tag">Multi-plant</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: Automated Warehouse -->
+      <div class="project-card">
+        <img class="project-img"
+          src="https://www.itcportal.com/businesses/agri-business/images/itc-automated-high-density-storage.jpg"
+          alt="ITC Automated Warehouse"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">📦</div>
+        <div class="project-body">
+          <div class="project-org">ITC Limited · India</div>
+          <div class="project-name">Automated Manufacturing Logistics &amp; Warehouse Facility</div>
+          <p class="project-desc">Led scheduling and costing team for a 400,000 sq. ft. automated and non-automated storage facility. Implemented time optimization strategies reducing the schedule from 18 to 15 months. Design review resulted in a 10% reduction in carbon footprint and 40% reduction in operational GHG emissions.</p>
+          <div class="project-tags">
+            <span class="tag">Automated Warehouse</span>
+            <span class="tag">Logistics</span>
+            <span class="tag">0.4M Sq.Ft</span>
+            <span class="tag">Carbon Reduction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5: Substation -->
+      <div class="project-card">
+        <img class="project-img"
+          src="https://www.larsentoubro.com/media/32459/400kv-substation.jpg"
+          alt="L&T 400kV Power Substation"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">⚡</div>
+        <div class="project-body">
+          <div class="project-org">L&amp;T Construction · India</div>
+          <div class="project-name">400 / 220 / 132 kV High-Voltage Power Substation</div>
+          <p class="project-desc">Led a 7-member site team overseeing execution, commissioning, and handover of high-voltage power substations. Commissioned the project 1.5 months ahead of schedule by distributing scope across multiple vendors and implementing rolling execution plans to overcome resource constraints.</p>
+          <div class="project-tags">
+            <span class="tag">Power Infrastructure</span>
+            <span class="tag">400kV</span>
+            <span class="tag">Early Delivery</span>
+            <span class="tag">L&T Construction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6: ONxpress -->
+      <div class="project-card">
+        <div class="project-img-placeholder">🚆</div>
+        <div class="project-body">
+          <div class="project-org">ONxpress Operations Inc. · Canada</div>
+          <div class="project-name">GO Transit Operational Readiness — Fleet Planning</div>
+          <p class="project-desc">Supported operational readiness for GO Transit operations as Fleet Planner/Scheduler. Developed and maintained integrated master schedules, reviewed vendor deliverables, and designed standardized project templates to improve coordination and efficiency across the operations transition team.</p>
+          <div class="project-tags">
+            <span class="tag">Transit</span>
+            <span class="tag">GO Transit</span>
+            <span class="tag">Operational Readiness</span>
+            <span class="tag">Canada</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow">Skills &amp; Qualifications</div>
+    <h2 class="section-title">Expertise, Tools &amp; Credentials</h2>
+    <div class="divider" style="background:var(--gold)"></div>
+    <div class="skills-layout">
+      <div>
+        <div class="skills-group">
+          <div class="skills-group-label">Project Management</div>
+          <div class="skill-row"><span class="skill-name">Program &amp; Portfolio Management</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">Project Scheduling</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">Risk &amp; Controls Management</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">PMO Design &amp; Setup</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">Cost &amp; Budget Management</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-label">Technical &amp; Digital Tools</div>
+          <div class="skill-row"><span class="skill-name">Primavera P6</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">MS Project</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">BIM 360 / Autodesk</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">MS Office Suite</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="certs-grid">
+          <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px;">Certifications</div>
+          <div class="cert-item">
+            <div class="cert-icon">🏆</div>
+            <div>
+              <div class="cert-name">Project Management Professional (PMP)</div>
+              <div class="cert-issuer">PMI · 35 PDUs · White Bull Consulting &amp; Services</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">✅</div>
+            <div>
+              <div class="cert-name">Certified Auditor — ISO 9001:2015</div>
+              <div class="cert-issuer">DNVGL · Quality Management Systems</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">📅</div>
+            <div>
+              <div class="cert-name">Professional in Project Planning &amp; Management</div>
+              <div class="cert-issuer">Using Primavera · CADD Centre India · Credential ID 2738</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-grid">
+          <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2px;margin-top:24px;">Education</div>
+          <div class="edu-item">
+            <div class="edu-degree">Postgraduate Program — Advanced Construction Management</div>
+            <div class="edu-school">NICMAR, India · 2013–2015</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">Bachelor of Technology — Civil Engineering</div>
+            <div class="edu-school">Punjab Technical University, India · 2007–2011</div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px;">Publications</div>
+          <div class="cert-item">
+            <div class="cert-icon">📄</div>
+            <div>
+              <div class="cert-name">Embodied Carbon Management for Global Infrastructure</div>
+              <div class="cert-issuer">KPMG Thought Leadership · March 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-lead">Whether you're looking for capital project advisory, governance consulting, or infrastructure expertise — I'd love to connect.</p>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:nipundhawan@gmail.com">nipundhawan@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+1 (647) 391-3542</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value"><a href="https://www.linkedin.com/in/nipundhawan" target="_blank">linkedin.com/in/nipundhawan</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Toronto, Ontario, Canada</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="John Smith"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="john@company.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-input" placeholder="Project Advisory Inquiry"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell me about your project or opportunity..."></textarea>
+          </div>
+          <button class="form-submit">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Nipun <span>Dhawan</span></div>
+  <div class="footer-copy">© 2026 Nipun Dhawan · Capital Projects &amp; Infrastructure Advisory</div>
+</footer>
+
+</body>
+</html>
